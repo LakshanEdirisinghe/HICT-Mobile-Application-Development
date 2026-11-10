@@ -1,24 +1,43 @@
 package com.example.uidesignlab;
 
+import android.graphics.Color;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.constraintlayout.widget.ConstraintLayout;
 
 public class MainActivity extends AppCompatActivity {
+
+    private static final String TAG = "LifecycleTracker";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainLayout), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        Log.d(TAG, "onCreate: Activity is being created");
+
+        ConstraintLayout mainLayout = findViewById(R.id.mainLayout);
+        Button btnSave = findViewById(R.id.btnSave);
+
+        btnSave.setOnClickListener(v -> {
+            TextView result = new TextView(this);
+            result.setId(View.generateViewId());
+            result.setText("Profile Saved Successfully!");
+            result.setTextColor(Color.parseColor("#2E7D32"));
+            result.setTextSize(18);
+
+            ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(
+                    ConstraintLayout.LayoutParams.WRAP_CONTENT,
+                    ConstraintLayout.LayoutParams.WRAP_CONTENT);
+            params.topToBottom = R.id.editUsername;
+            params.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
+            params.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
+            params.topMargin = 48;
+
+            mainLayout.addView(result, params);
         });
     }
-}
+} 
