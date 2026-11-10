@@ -8,10 +8,17 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG = "LifecycleTracker";
+    private static final int COLOR_NORMAL = Color.parseColor("#6200EE");
+    private static final int COLOR_PRESSED = Color.parseColor("#FF9800");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,8 +28,16 @@ public class MainActivity extends AppCompatActivity {
 
         ConstraintLayout mainLayout = findViewById(R.id.mainLayout);
         Button btnSave = findViewById(R.id.btnSave);
+        btnSave.setBackgroundColor(COLOR_NORMAL);
 
         btnSave.setOnClickListener(v -> {
+
+            Toast.makeText(this, "Processing...", Toast.LENGTH_SHORT).show();
+            btnSave.setBackgroundColor(COLOR_PRESSED);
+
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    () -> btnSave.setBackgroundColor(COLOR_NORMAL), 5000);
+
             TextView result = new TextView(this);
             result.setId(View.generateViewId());
             result.setText("Profile Saved Successfully!");
