@@ -20,10 +20,13 @@ public class MainActivity extends AppCompatActivity {
     private static final int COLOR_NORMAL = Color.parseColor("#6200EE");
     private static final int COLOR_PRESSED = Color.parseColor("#FF9800");
 
+    private ToneGenerator toneGenerator;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        toneGenerator = new ToneGenerator(AudioManager.STREAM_MUSIC, 100);
         Log.d(TAG, "onCreate: Activity is being created");
 
         ConstraintLayout mainLayout = findViewById(R.id.mainLayout);
@@ -36,7 +39,8 @@ public class MainActivity extends AppCompatActivity {
             btnSave.setBackgroundColor(COLOR_PRESSED);
 
             new Handler(Looper.getMainLooper()).postDelayed(
-                    () -> btnSave.setBackgroundColor(COLOR_NORMAL), 5000);
+                    () -> btnSave.setBackgroundColor(COLOR_NORMAL), 1000);
+            toneGenerator.startTone(ToneGenerator.TONE_PROP_BEEP, 200);
 
             TextView result = new TextView(this);
             result.setId(View.generateViewId());
