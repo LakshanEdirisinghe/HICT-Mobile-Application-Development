@@ -88,5 +88,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         Log.d(TAG, "onDestroy: Activity is being destroyed");
+        if (toneGenerator != null) {
+            toneGenerator.release();
+        }
     }
 } 
