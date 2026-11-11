@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 public class DashboardActivity extends AppCompatActivity {
 
@@ -16,6 +17,12 @@ public class DashboardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
         Log.d(TAG, "Dashboard onCreate");
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+
+        setSupportActionBar(toolbar);
+
+        setTitle(R.string.dashboard_title);
 
         String userName = getIntent().getStringExtra("USER_NAME");
         TextView txtUserName = findViewById(R.id.txtUserName);
