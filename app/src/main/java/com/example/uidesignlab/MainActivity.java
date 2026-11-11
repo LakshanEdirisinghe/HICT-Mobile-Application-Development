@@ -48,7 +48,7 @@ public class MainActivity extends AppCompatActivity {
 
             TextView result = new TextView(this);
             result.setId(View.generateViewId());
-            result.setText("Profile Saved Successfully!");
+            result.setText(R.string.profil_name_susses);
             result.setTextColor(Color.parseColor("#2E7D32"));
             result.setTextSize(18);
 
