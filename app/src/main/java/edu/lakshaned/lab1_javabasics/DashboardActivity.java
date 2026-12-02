@@ -10,6 +10,8 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import android.content.SharedPreferences;
+
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -32,6 +34,8 @@ public class DashboardActivity extends AppCompatActivity
         MyAdapter.OnItemClickListener {
 
     private static final String TAG = "LifecycleTracker";
+
+    private static final String STORAGE_TAG = "StorageLab";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,6 +66,29 @@ public class DashboardActivity extends AppCompatActivity
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         setTitle(R.string.dashboard_title);
+
+        // Count Dashboard Visits
+        if (savedInstanceState == null) {
+
+            SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+
+            int visits = prefs.getInt("visit_count", 0) + 1;
+
+            SharedPreferences.Editor editor = prefs.edit();
+
+            editor.putInt("visit_count", visits);
+
+            boolean saved = editor.commit();
+
+            Log.d(STORAGE_TAG,
+                    "Visit count saved: " + saved + " (" + visits + ")");
+
+            Toast.makeText(
+                    this,
+                    getString(R.string.visit_count, visits),
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
 
         // Receive username
         String userName = getIntent().getStringExtra("USER_NAME");
@@ -143,6 +170,18 @@ public class DashboardActivity extends AppCompatActivity
 
         int id = item.getItemId();
 
+        if (id == R.id.action_notes) {
+
+            Intent intent = new Intent(
+                    DashboardActivity.this,
+                    NotesActivity.class
+            );
+
+            startActivity(intent);
+
+            return true;
+        }
+
         if (id == R.id.action_settings) {
 
             Toast.makeText(
@@ -158,7 +197,18 @@ public class DashboardActivity extends AppCompatActivity
             new AlertDialog.Builder(this)
                     .setTitle("Logout")
                     .setMessage("Are you sure you want to log out?")
-                    .setPositiveButton("Yes", (dialog, which) -> finish())
+                    .setPositiveButton("Yes", (dialog, which) -> {
+
+                        getSharedPreferences(
+                                MainActivity.PREFS_NAME,
+                                MODE_PRIVATE
+                        )
+                                .edit()
+                                .clear()
+                                .commit();
+
+                        finish();
+                    })
                     .setNegativeButton("No", null)
                     .show();
 
