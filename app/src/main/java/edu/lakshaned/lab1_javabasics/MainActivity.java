@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import java.util.List;
 import android.media.AudioManager;
 import android.media.ToneGenerator;
+import android.content.Intent;
+import android.widget.EditText;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
@@ -79,6 +81,18 @@ public class MainActivity extends AppCompatActivity {
             params.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
             params.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
             params.topMargin = 48;
+
+            String userName = editUsername.getText().toString().trim();
+
+            if (userName.isEmpty()) {
+                userName = "Student";
+            }
+
+            Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+
+            intent.putExtra("USER_NAME", userName);
+
+            startActivity(intent);
 
             mainLayout.addView(result, params);
         });
