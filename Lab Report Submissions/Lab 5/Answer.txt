@@ -1,0 +1,9 @@
+Q5
+
+When the emulator is rotated, the unsaved text usually remains
+because Android automatically saves and restores the EditText
+view state during Activity recreation.
+
+However, when the Back button is pressed, the NotesActivity is
+closed. Since the text was not saved to internal storage, it is
+lost when the activity is opened again.

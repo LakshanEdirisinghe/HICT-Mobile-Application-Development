@@ -38,9 +38,18 @@ public class NotesActivity extends AppCompatActivity {
         Button btnSaveNote = findViewById(R.id.btnSaveNote);
         Button btnLoadNote = findViewById(R.id.btnLoadNote);
         Button btnDeleteNote = findViewById(R.id.btnDeleteNote);
+        Button btnAppendNote = findViewById(R.id.btnAppendNote);
 
         btnSaveNote.setOnClickListener(v ->
                 saveNote(editNote.getText().toString()));
+
+        btnAppendNote.setOnClickListener(v -> {
+
+            String text = editNote.getText().toString();
+
+            appendNote(text);
+
+        });
 
         btnLoadNote.setOnClickListener(v -> {
             String saved = loadNote();
@@ -95,6 +104,39 @@ public class NotesActivity extends AppCompatActivity {
         }
 
         updateFileInfo();
+    }
+
+    private void appendNote(String text) {
+
+        try (FileOutputStream fos =
+                     openFileOutput(FILE_NAME, MODE_APPEND)) {
+
+            fos.write(("\n" + text).getBytes(StandardCharsets.UTF_8));
+
+            Toast.makeText(
+                    this,
+                    "Note appended",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+        } catch (IOException e) {
+
+            Log.e(TAG, "Could not append the note", e);
+
+            Toast.makeText(
+                    this,
+                    "Could not append the note",
+                    Toast.LENGTH_SHORT
+            ).show();
+        }
+
+        updateFileInfo();
+
+        String savedNote = loadNote();
+
+        if (savedNote != null) {
+            editNote.setText(savedNote);
+        }
     }
 
     // Load note from internal storage

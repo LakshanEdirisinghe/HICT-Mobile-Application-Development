@@ -1,5 +1,7 @@
 package edu.lakshaned.lab1_javabasics;
 
+import static edu.lakshaned.lab1_javabasics.DashboardActivity.STORAGE_TAG;
+
 import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
@@ -95,9 +97,15 @@ public class MainActivity extends AppCompatActivity {
 
         if (remember) {
 
-            editUsername.setText(
-                    prefs.getString(KEY_USERNAME, "")
-            );
+            String savedUsername = prefs.getString(KEY_USERNAME, "");
+
+            editUsername.setText(savedUsername);
+
+            Toast.makeText(
+                    this,
+                    "Welcome back, " + savedUsername + "!",
+                    Toast.LENGTH_SHORT
+            ).show();
         }
 
         // Button Normal Color
@@ -128,7 +136,12 @@ public class MainActivity extends AppCompatActivity {
                 editor.putBoolean(KEY_REMEMBER, false);
             }
 
-            editor.apply();
+            boolean saved = editor.commit();
+
+            Log.d(
+                    STORAGE_TAG,
+                    "Preferences saved: " + saved
+            );
 
             // Toast Message
             Toast.makeText(

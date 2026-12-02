@@ -30,4 +30,6 @@
     <string name="file_none">No note file yet</string>
     <string name="menu_notes">My Notes</string>
 
+    <string name="append_note">Append</string>
+
 </resources>

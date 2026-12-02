@@ -35,7 +35,7 @@ public class DashboardActivity extends AppCompatActivity
 
     private static final String TAG = "LifecycleTracker";
 
-    private static final String STORAGE_TAG = "StorageLab";
+    static final String STORAGE_TAG = "StorageLab";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -199,13 +199,20 @@ public class DashboardActivity extends AppCompatActivity
                     .setMessage("Are you sure you want to log out?")
                     .setPositiveButton("Yes", (dialog, which) -> {
 
+// Clear Remember Me preferences
                         getSharedPreferences(
                                 MainActivity.PREFS_NAME,
                                 MODE_PRIVATE
                         )
                                 .edit()
                                 .clear()
-                                .commit();
+                                .apply();
+
+// Reset Dashboard visit counter
+                        getPreferences(MODE_PRIVATE)
+                                .edit()
+                                .remove("visit_count")
+                                .apply();
 
                         finish();
                     })
