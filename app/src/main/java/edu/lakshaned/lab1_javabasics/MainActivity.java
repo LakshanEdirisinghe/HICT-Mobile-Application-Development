@@ -30,8 +30,8 @@ public class MainActivity extends AppCompatActivity {
         Log.i(TAG, "Hello from my first app!");
 
         // Variables
-        String name = "Sam";
-        int age = 20;
+        String name = "Lakshan";
+        int age = 15;
         Log.i(TAG, "Name: " + name + ", Age: " + age);
 
         // If
@@ -47,11 +47,14 @@ public class MainActivity extends AppCompatActivity {
 
         List<TaskItem> tasks = new ArrayList<>();
         tasks.add(new TaskItem(1, "Install Android Studio"));
+
         tasks.add(new TaskItem(2, "Create my first project"));
         tasks.add(new TaskItem(3, "Run the app on the emulator"));
+        tasks.add(new TaskItem(4, "Learn Java"));
 
         // Mark the first task as done
         tasks.get(0).markCompleted();
+        tasks.get(1).markCompleted();
 
         // Show every task
         Log.i(TAG, "--- My Tasks ---");
