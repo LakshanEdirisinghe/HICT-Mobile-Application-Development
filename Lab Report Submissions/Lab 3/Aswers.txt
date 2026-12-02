@@ -1,0 +1,5 @@
+1)
+වෙනස් කළ යුතු file එක strings.xml පමණයි. activity_dashboard.xml එකේ දැනටමත් @string/welcome_message භාවිතා කරන නිසා එය වෙනස් කිරීමට අවශ්‍ය නැහැ.
+
+2)
+No, we do not need to change the Adapter.

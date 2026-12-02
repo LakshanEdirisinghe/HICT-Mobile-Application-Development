@@ -83,6 +83,9 @@ public class MainActivity extends AppCompatActivity {
             params.topMargin = 48;
 
             String userName = editUsername.getText().toString().trim();
+            int userAge = getIntent().getIntExtra("USER_AGE", 0);
+
+            Toast.makeText(this, "Age: " + userAge, Toast.LENGTH_SHORT).show();
 
             if (userName.isEmpty()) {
                 userName = "Student";
@@ -91,6 +94,7 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
 
             intent.putExtra("USER_NAME", userName);
+            intent.putExtra("USER_AGE", 20);
 
             startActivity(intent);
 

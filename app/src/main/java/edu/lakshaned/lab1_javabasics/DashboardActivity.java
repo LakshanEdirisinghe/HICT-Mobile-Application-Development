@@ -68,17 +68,24 @@ public class DashboardActivity extends AppCompatActivity {
         items.add("RecyclerView");
         items.add("Menu");
 
+        items.add("Button");
+        items.add("TextView");
+        items.add("ImageView");
+
         MyAdapter myAdapter = new MyAdapter(items);
 
         recyclerView.setAdapter(myAdapter);
 
         Button btnWebsite = findViewById(R.id.btnWebsite);
 
-        btnWebsite.setOnClickListener(v -> {
-            Intent browserIntent = new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://www.google.com"));
 
-            startActivity(browserIntent);
+        btnWebsite.setOnClickListener(v -> {
+
+            Intent dialIntent = new Intent(Intent.ACTION_DIAL);
+
+            dialIntent.setData(Uri.parse("tel:0771234567"));
+
+            startActivity(dialIntent);
         });
     }
 
@@ -119,7 +126,14 @@ public class DashboardActivity extends AppCompatActivity {
 
             return true;
         }
-
+        else if (id == R.id.action_about) {
+            new AlertDialog.Builder(this)
+                    .setTitle("About")
+                    .setMessage("This is my Android UI Design Lab App.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return true;
+        }
         return super.onOptionsItemSelected(item);
     }
 }
