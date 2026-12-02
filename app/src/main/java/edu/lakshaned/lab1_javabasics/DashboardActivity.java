@@ -28,7 +28,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DashboardActivity extends AppCompatActivity
-        implements HeaderFragment.OnHeaderInteractionListener {
+        implements HeaderFragment.OnHeaderInteractionListener,
+        MyAdapter.OnItemClickListener {
 
     private static final String TAG = "LifecycleTracker";
 
@@ -92,7 +93,7 @@ public class DashboardActivity extends AppCompatActivity
         items.add("TextView");
         items.add("ImageView");
 
-        MyAdapter myAdapter = new MyAdapter(items);
+        MyAdapter myAdapter = new MyAdapter(items, this);
         recyclerView.setAdapter(myAdapter);
 
         // Dialer Button
@@ -243,5 +244,10 @@ public class DashboardActivity extends AppCompatActivity
         super.onDestroy();
 
         Log.d(TAG, "Dashboard onDestroy");
+    }
+
+    @Override
+    public void onItemClick(String text) {
+        updateDetail(text);
     }
 }
