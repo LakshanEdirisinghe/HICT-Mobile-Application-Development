@@ -1,19 +1,36 @@
 package edu.lakshaned.lab1_javabasics;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import android.media.AudioManager;
+import android.media.ToneGenerator;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.media.AudioManager;
+import android.media.ToneGenerator;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String TAG = "Week1Lab";
+    private static final String TAG = "LifecycleTracker";
+    private static final int COLOR_NORMAL = Color.parseColor("#6200EE");
+    private static final int COLOR_PRESSED = Color.parseColor("#FF9800");
+
+    private ToneGenerator toneGenerator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,54 +38,77 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainLayout), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        Log.i(TAG, "Hello from my first app!");
+        toneGenerator = new ToneGenerator(AudioManager.STREAM_MUSIC, 100);
 
-        // Variables
-        String name = "Lakshan";
-        int age = 15;
-        Log.i(TAG, "Name: " + name + ", Age: " + age);
+        Log.d(TAG, "onCreate: Activity is being created");
 
-        // If
-        if (age >= 18) {
-            Log.i(TAG, "Adult");
-        } else {
-            Log.i(TAG, "Minor");
+        ConstraintLayout mainLayout = findViewById(R.id.mainLayout);
+        Button btnSave = findViewById(R.id.btnSave);
+
+        btnSave.setBackgroundColor(COLOR_NORMAL);
+
+        btnSave.setOnClickListener(v -> {
+            Toast.makeText(this, "Processing...", Toast.LENGTH_SHORT).show();
+
+            btnSave.setBackgroundColor(COLOR_PRESSED);
+
+            new Handler(Looper.getMainLooper()).postDelayed(
+                    () -> btnSave.setBackgroundColor(COLOR_NORMAL), 1000);
+
+            toneGenerator.startTone(ToneGenerator.TONE_PROP_BEEP, 200);
+            TextView result = new TextView(this);
+            result.setId(View.generateViewId());
+            result.setText("Profile Saved Successfully!");
+            result.setTextColor(Color.parseColor("#2E7D32"));
+            result.setTextSize(18);
+
+            ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(
+                    ConstraintLayout.LayoutParams.WRAP_CONTENT,
+                    ConstraintLayout.LayoutParams.WRAP_CONTENT);
+            params.topToBottom = R.id.editUsername;
+            params.startToStart = ConstraintLayout.LayoutParams.PARENT_ID;
+            params.endToEnd = ConstraintLayout.LayoutParams.PARENT_ID;
+            params.topMargin = 48;
+
+            mainLayout.addView(result, params);
+        });
+    }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart: Activity is becoming visible");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume: Activity is in the foreground");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause: Activity is losing focus");
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop: Activity is no longer visible");
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy: Activity is being destroyed");
+        if (toneGenerator != null) {
+            toneGenerator.release();
         }
-        // Loop
-        for (int i = 1; i <= 3; i++) {
-            Log.i(TAG, "Count: " + i);
-        }
-
-        List<TaskItem> tasks = new ArrayList<>();
-        tasks.add(new TaskItem(1, "Install Android Studio"));
-
-        tasks.add(new TaskItem(2, "Create my first project"));
-        tasks.add(new TaskItem(3, "Run the app on the emulator"));
-        tasks.add(new TaskItem(4, "Learn Java"));
-
-        // Mark the first task as done
-        tasks.get(0).markCompleted();
-        tasks.get(1).markCompleted();
-
-        // Show every task
-        Log.i(TAG, "--- My Tasks ---");
-        for (TaskItem task : tasks) {
-            Log.i(TAG, task.getSummary());
-        }
-
-        // Count the done tasks
-        int doneCount = 0;
-        for (TaskItem task : tasks) {
-            if (task.isCompleted()) {
-                doneCount = doneCount + 1;
-            }
-        }
-        Log.i(TAG, "Done tasks: " + doneCount);
     }
 }
