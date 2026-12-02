@@ -11,6 +11,9 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.CheckBox;
 
+import edu.lakshaned.lab1_javabasics.AppDatabase;
+import edu.lakshaned.lab1_javabasics.UserRecord;
+
 import android.widget.CheckBox;
 
 import android.media.AudioManager;
@@ -22,6 +25,7 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -188,6 +192,23 @@ public class MainActivity extends AppCompatActivity {
             params.topMargin = 48;
 
             mainLayout.addView(result, params);
+
+            // Save User to Room Database (Background Thread)
+            final String nameToSave = userName;
+
+            AppDatabase.databaseExecutor.execute(() -> {
+
+                long insertedId = AppDatabase
+                        .getInstance(getApplicationContext())
+                        .userDao()
+                        .insert(new UserRecord(nameToSave));
+
+                Log.d(
+                        "RoomLab",
+                        "Inserted " + nameToSave + ", id = " + insertedId
+                );
+
+            });
 
             // Send Data to Dashboard
             Intent intent = new Intent(
