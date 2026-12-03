@@ -7,7 +7,7 @@ Note : Submissions of all lab sheets are available inside the "Lab Report Submis
     ✅├───Lab 3  
     ✅├───Lab 4  
     ✅├───Lab 5  
-    ├───Lab 6  
+    ✅├───Lab 6  
     ├───Lab 7  
     ├───Lab 8  
     └───Lab 9   
