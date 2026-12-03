@@ -1,0 +1,38 @@
+Task 1
+
+Room detects SQL query errors during compilation because it validates @Query statements at build time. This is useful because developers can identify database errors before running the application.
+
+Task 2
+
+Room prevents main-thread database operations because they can block the UI and make the application unresponsive. Database operations should run on a background thread.
+
+Task 3
+
+A DAO method using COUNT(*) checks whether a username already exists. The application inserts the user only when the count is zero, preventing duplicate names.
+
+Task 4
+
+The update() method in UserProvider handles the request. It extracts the user ID from the URI and updates the name using the DAO method updateName().
+
+Task 5
+
+An interface listener communicates the clicked user from the Adapter to the Activity. The Activity deletes that user using the DAO on a background thread and refreshes the RecyclerView.
+
+Task 06
+
+1. Why does Room refuse to work on the main thread?
+Room prevents database operations on the main thread because they can block the user interface and make the application slow or unresponsive. Therefore, database operations should be performed on background threads.
+2. Why must AppDatabase be a Singleton?
+AppDatabase uses the Singleton pattern to ensure that only one database instance is created and shared throughout the application. This avoids creating multiple database connections and saves resources.
+
+3.
+
+Storage			Purpose					Example
+
+SharedPreferences	Store small key-value data		Username, login status
+Internal Storage File	Store text or document data		Personal notes
+Room Database		Store structured and related data	User records
+
+4.
+
+It allows other applications to access an Android component.

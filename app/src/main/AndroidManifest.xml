@@ -4,6 +4,11 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <permission
+        android:name="com.example.uidesignlab.permission.READ_USERS"
+        android:protectionLevel="signature" />
+    <uses-permission
+        android:name="com.example.uidesignlab.permission.READ_USERS" />
 
     <application
         android:allowBackup="true"
@@ -17,7 +22,8 @@
         <provider
             android:name=".UserProvider"
             android:authorities="com.example.uidesignlab.provider"
-            android:exported="true" />
+            android:exported="true"
+            android:readPermission="com.example.uidesignlab.permission.READ_USERS" />
         <activity
             android:name=".UsersActivity"
             android:exported="false" />

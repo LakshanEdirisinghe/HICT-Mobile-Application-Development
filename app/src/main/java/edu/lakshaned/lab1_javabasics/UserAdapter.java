@@ -15,6 +15,16 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
     private List<UserRecord> users = new ArrayList<>();
 
+    public interface OnUserClickListener {
+        void onUserClick(UserRecord user);
+    }
+
+    private OnUserClickListener listener;
+
+    public UserAdapter(OnUserClickListener listener) {
+        this.listener = listener;
+    }
+
     public void setUsers(List<UserRecord> newUsers) {
         users = newUsers;
         notifyDataSetChanged();
@@ -26,16 +36,13 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
-
             txtItem = itemView.findViewById(R.id.txtItem);
         }
     }
 
     @NonNull
     @Override
-    public UserViewHolder onCreateViewHolder(
-            @NonNull ViewGroup parent,
-            int viewType) {
+    public UserViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.list_item, parent, false);
@@ -44,13 +51,17 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
     }
 
     @Override
-    public void onBindViewHolder(
-            @NonNull UserViewHolder holder,
-            int position) {
+    public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
 
         UserRecord user = users.get(position);
 
         holder.txtItem.setText(user.id + ". " + user.name);
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onUserClick(user);
+            }
+        });
     }
 
     @Override

@@ -40,7 +40,20 @@ public class UsersActivity extends AppCompatActivity {
         );
 
         // Create and set Adapter
-        userAdapter = new UserAdapter();
+        userAdapter = new UserAdapter(user -> {
+
+            AppDatabase.databaseExecutor.execute(() -> {
+
+                AppDatabase.getInstance(getApplicationContext())
+                        .userDao().delete(user);
+
+                Log.d(TAG, "Deleted user: " + user.name);
+
+                loadUsers();
+
+            });
+
+        });
         recyclerViewUsers.setAdapter(userAdapter);
 
         // Initialize Buttons
@@ -151,6 +164,19 @@ public class UsersActivity extends AppCompatActivity {
         });
 
     }
+//    private void loadUsers() {
+//
+//        Log.d(TAG, "Starting database query on MAIN THREAD");
+//
+//        List<UserRecord> users = AppDatabase
+//                .getInstance(getApplicationContext())
+//                .userDao()
+//                .getAll();
+//
+//        Log.d(TAG, "Loaded users = " + users.size());
+//
+//        userAdapter.setUsers(users);
+//    }
 
     @Override
     protected void onResume() {

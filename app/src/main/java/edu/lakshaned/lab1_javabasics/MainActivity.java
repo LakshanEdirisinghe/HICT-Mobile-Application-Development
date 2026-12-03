@@ -198,16 +198,22 @@ public class MainActivity extends AppCompatActivity {
 
             AppDatabase.databaseExecutor.execute(() -> {
 
-                long insertedId = AppDatabase
+                UserDao dao = AppDatabase
                         .getInstance(getApplicationContext())
-                        .userDao()
-                        .insert(new UserRecord(nameToSave));
+                        .userDao();
 
-                Log.d(
-                        "RoomLab",
-                        "Inserted " + nameToSave + ", id = " + insertedId
-                );
+                int count = dao.countByName(nameToSave);
 
+                if (count == 0) {
+
+                    long insertedId = dao.insert(new UserRecord(nameToSave));
+
+                    Log.d("RoomLab", "Inserted " + nameToSave + ", id = " + insertedId);
+
+                } else {
+
+                    Log.d("RoomLab", "Duplicate name not inserted: " + nameToSave);
+                }
             });
 
             // Send Data to Dashboard
