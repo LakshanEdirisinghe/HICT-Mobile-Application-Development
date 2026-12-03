@@ -170,6 +170,18 @@ public class DashboardActivity extends AppCompatActivity
 
         int id = item.getItemId();
 
+        if (id == R.id.action_users) {
+
+            Intent intent = new Intent(
+                    DashboardActivity.this,
+                    UsersActivity.class
+            );
+
+            startActivity(intent);
+
+            return true;
+        }
+
         if (id == R.id.action_notes) {
 
             Intent intent = new Intent(

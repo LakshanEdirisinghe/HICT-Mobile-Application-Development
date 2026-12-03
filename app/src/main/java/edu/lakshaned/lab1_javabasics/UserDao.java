@@ -1,5 +1,7 @@
 package edu.lakshaned.lab1_javabasics;
 
+import android.database.Cursor;
+
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -10,6 +12,8 @@ import java.util.List;
 
 @Dao
 public interface UserDao {
+
+    // Existing Methods - Part 2
 
     @Insert
     long insert(UserRecord user);
@@ -25,4 +29,20 @@ public interface UserDao {
 
     @Query("DELETE FROM UserRecord")
     int deleteAll();
+
+
+    // New Methods - Part 3
+
+    @Query("SELECT * FROM UserRecord ORDER BY id DESC")
+    Cursor getAllCursor();
+
+    @Query("SELECT * FROM UserRecord WHERE id = :id")
+    Cursor getByIdCursor(long id);
+
+    @Query("UPDATE UserRecord SET name = :name WHERE id = :id")
+    int updateName(long id, String name);
+
+    @Query("DELETE FROM UserRecord WHERE id = :id")
+    int deleteById(long id);
+
 }
